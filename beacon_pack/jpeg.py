@@ -1,4 +1,4 @@
-"""Removing hidden data from JPEG files (a copy of kolibri_games/photos.py's strip_jpeg_metadata; keep them the same)."""
+"""Removing hidden data from JPEG files (a copy of edugame_hub/photos.py's strip_jpeg_metadata; keep them the same)."""
 
 
 def strip_jpeg_metadata(data):

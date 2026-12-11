@@ -1,24 +1,24 @@
 /* BeaconHunt: look at a street photo and find where it was taken.
  *
- * The Kolibri Games server ("photo-guess" service) does the real work: it
+ * The Edugame Hub server ("photo-guess" service) does the real work: it
  * picks the photos from the device's photo packs, sends one round at a time,
  * and only says where a photo was taken after the guess. This page shows the
  * photo and the map and passes on the learner's guess:
  *
- *   KolibriGames.start()                                the rounds and the first photo
- *   KolibriGames.move("guess", {country: "SLE"})        country mode
- *   KolibriGames.move("guess", {lat: 8.5, lon: -13.2})  location mode
- *   KolibriGames.finish({})                             the server adds up the points
+ *   EdugameHub.start()                                the rounds and the first photo
+ *   EdugameHub.move("guess", {country: "SLE"})        country mode
+ *   EdugameHub.move("guess", {lat: 8.5, lon: -13.2})  location mode
+ *   EdugameHub.finish({})                             the server adds up the points
  *
  * The game's "map" setting is the whole world or one continent, and "mode"
- * is country or location (see kolibri-game.json).
+ * is country or location (see edugame-hub.json).
  */
 (function () {
   "use strict";
-  var KG = window.KolibriGames;
+  var KG = window.EdugameHub;
   var $ = function (id) { return document.getElementById(id); };
 
-  // The continents (the same as beacon_pack/regions.py and kolibri-game.json): the area
+  // The continents (the same as beacon_pack/regions.py and edugame-hub.json): the area
   // each map shows, [west, south, east, north] in degrees. Countries with land on the
   // continent are bright; the rest of the world is faded but still there.
   var CONTINENTS = {
@@ -31,7 +31,7 @@
     "oceania": { title: "Oceania", bounds: [110, -50, 180, 10] }
   };
 
-  // What a country guess earned (the server decides; see kolibri_games/photoguess.py).
+  // What a country guess earned (the server decides; see edugame_hub/photoguess.py).
   var TIERS = {
     right: "Right!",
     neighbour: "Close: next door.",
@@ -268,7 +268,7 @@
   KG.ready().then(function (info) {
     S.info = info;
     if (info.preview) {
-      $("intro-rule").textContent = "BeaconHunt needs Kolibri Games to play, because the server keeps the answers.";
+      $("intro-rule").textContent = "BeaconHunt needs Edugame Hub to play, because the server keeps the answers.";
       $("btn-start").disabled = true;
       return;
     }

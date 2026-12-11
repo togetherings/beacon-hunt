@@ -1,7 +1,7 @@
 """
 Regions, continents and the special cases, shared by the pack tool and the
 map import (tools/import_singe_map.py). The game has the same continent list
-in game/kolibri-game.json and game/game.js; a test checks they match.
+in game/edugame-hub.json and game/game.js; a test checks they match.
 
 * **Regions** are the UN's 20 sub-regions (the "sub" of each country on the
   map). Photo packs are made one region at a time.

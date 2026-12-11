@@ -5,7 +5,7 @@ America, and so on). The pack tool, `beacon-pack`, makes a pack from
 [Mapillary](https://www.mapillary.com)'s street photos. Run it on a computer with internet (Linux,
 macOS, or Windows with WSL), then copy the pack to the device.
 
-The pack format is described in Kolibri Games' `docs/PHOTO_PACKS.md`. Change the two together.
+The pack format is described in Edugame Hub' `docs/PHOTO_PACKS.md`. Change the two together.
 
 ## Set up (once)
 
@@ -85,7 +85,7 @@ for South America and East Asia, and about 4,000 to 5,500 for Northern America a
 it carries on from where it stopped.
 
 You can stop it (Ctrl+C) at any time. Run the same command again and it carries on: coverage
-tiles, photo details and downloaded photos are kept (in `packs/.build/`, which Kolibri Games
+tiles, photo details and downloaded photos are kept (in `packs/.build/`, which Edugame Hub
 ignores). Running it again later with the same options gives the same places, plus any changes on
 Mapillary.
 
@@ -121,16 +121,17 @@ beacon-pack build west-africa --countries SLE --places 20 --out test-packs
 
 Copy the pack folder (or the .zip) into the photo-packs folder:
 
-* Internet-in-a-Box: `/library/kolibri/kolibri_games/photo-packs/`
-* elsewhere: `<KOLIBRI_HOME>/kolibri_games/photo-packs/`
+* Internet-in-a-Box: `/library/kolibri/edugame_hub/photo-packs/`
+* elsewhere in Kolibri: `<KOLIBRI_HOME>/edugame_hub/photo-packs/`
+* Edugame Hub on its own (`edugame-hub serve`): `<data folder>/photo-packs/`, or any folder given with `--photos`
 
 For example, with the zip on a USB stick, on the Pi:
 
 ```bash
-sudo cp /media/usb/west-africa.zip /library/kolibri/kolibri_games/photo-packs/
+sudo cp /media/usb/west-africa.zip /library/kolibri/edugame_hub/photo-packs/
 ```
 
-Then open Kolibri Games' **Setup** page: the photo packs panel lists the pack and anything wrong
+Then open Edugame Hub' **Setup** page: the photo packs panel lists the pack and anything wrong
 with it. BeaconHunt plays every pack's photos, on the whole world map or on a continent's map.
 
 ## The license

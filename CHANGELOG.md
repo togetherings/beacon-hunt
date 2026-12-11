@@ -2,8 +2,9 @@
 
 ## 0.1.0
 
-First version. Needs Kolibri Games 0.2.0 or later. It's a Server Game (`"type": "server"`): the
-plugin's server keeps the answers, so it's installed on the games page, not put in a channel.
+First version. Needs Edugame Hub 0.3.0 or later (in Kolibri, or on its own). It's a Server Game
+(`"type": "server"`): the hub's server keeps the answers, so it's installed on the games page, not put in a
+channel.
 
 - The game: a street photo (360° photos can be looked around) and a world map. Two modes: find
   the country (1,000 points, or 500 for a country next door, 300 for the same region, 100 for the

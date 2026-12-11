@@ -7,7 +7,7 @@
   "description": "Look at a street photo from somewhere in the world and find the country, or the exact place, it was taken in.",
   "entry": "index.html",
   "language": "en",
-  "requires_platform": ">=0.2",
+  "requires_platform": ">=0.3",
   "icon": "icon.svg",
   "color": "#f5a524",
   "service": "photo-guess",

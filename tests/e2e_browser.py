@@ -1,7 +1,7 @@
 """
-Browser test: plays BeaconHunt through Kolibri Games' preview server (the real
+Browser test: plays BeaconHunt through Edugame Hub' preview server (the real
 games page, SDK, sandbox and photo-guess service), with the demo photo pack.
-Needs kolibri-games (0.2.0 or later), Playwright with Chromium, and Pillow.
+Needs edugame-hub (0.2.0 or later), Playwright with Chromium, and Pillow.
 
     python -m tests.e2e_browser [--screenshots DIR]
 """
@@ -25,11 +25,11 @@ def serve(port):
     from tests.make_demo_pack import make
 
     make(os.path.join(work, "packs"))
-    os.environ["KOLIBRI_GAMES_PATH"] = games
-    os.environ["KOLIBRI_HOME"] = os.path.join(work, "home")
-    os.environ["KOLIBRI_GAMES_DATA_PHOTO_PACKS"] = os.path.join(work, "packs")
-    os.environ["KOLIBRI_GAMES_DEV_QUIET"] = "1"
-    from kolibri_games import devserver, registry
+    os.environ["EDUGAME_HUB_PATH"] = games
+    os.environ["EDUGAME_HUB_HOME"] = os.path.join(work, "home")
+    os.environ["EDUGAME_HUB_DATA_PHOTO_PACKS"] = os.path.join(work, "packs")
+    os.environ["EDUGAME_HUB_DEV_QUIET"] = "1"
+    from edugame_hub import devserver, registry
 
     registry.discover(refresh=True)
     server = ThreadingHTTPServer(("127.0.0.1", port), devserver.Handler)
