@@ -1,4 +1,4 @@
-"""The game's own files: its manifest, the map, and the things kept in step with the pack tool and Kolibri Games."""
+"""The game's own files: its manifest, the map, and the things kept in step with the pack tool and Edugame Hub."""
 import json
 import os
 import re
@@ -15,7 +15,7 @@ def read(*parts):
 
 
 def test_the_manifest_matches_the_photo_guess_service():
-    m = json.loads(read("game", "kolibri-game.json"))
+    m = json.loads(read("game", "edugame-hub.json"))
     assert m["version"] == __version__, "the game and the pack tool share a version"
     assert m["service"] == "photo-guess" and m["data"] == [{"name": "photo-packs"}]
     assert os.path.exists(os.path.join(GAME, m["photos"]["countries"]))
@@ -25,14 +25,14 @@ def test_the_manifest_matches_the_photo_guess_service():
         assert os.path.exists(os.path.join(GAME, name))
 
 
-def test_the_manifest_is_valid_for_kolibri_games():
+def test_the_manifest_is_valid_for_edugame_hub():
     try:
-        from kolibri_games.manifest import loads
-        from kolibri_games.pack import verify
-        from kolibri_games.sources import FolderSource
+        from edugame_hub.manifest import loads
+        from edugame_hub.pack import verify
+        from edugame_hub.sources import FolderSource
     except ImportError:
-        return  # Kolibri Games isn't installed here; CI checks this
-    assert loads(read("game", "kolibri-game.json")).service == "photo-guess"
+        return  # Edugame Hub isn't installed here; CI checks this
+    assert loads(read("game", "edugame-hub.json")).service == "photo-guess"
     manifest, problems = verify(FolderSource(GAME))
     assert problems == []
 
@@ -52,7 +52,7 @@ def test_every_country_can_be_scored_and_drawn():
 
 
 def test_the_game_knows_the_same_continents_as_the_pack_tool():
-    m = json.loads(read("game", "kolibri-game.json"))
+    m = json.loads(read("game", "edugame-hub.json"))
     maps = {x["id"]: x["title"] for x in m["photos"]["maps"]}
     assert maps.pop("world") == "The whole world"
     assert maps == {cid: title for cid, (title, _subs) in regions.CONTINENTS.items()}
@@ -85,7 +85,7 @@ def test_countries_know_their_regions_continents_and_neighbours():
         assert abs(info["weight"] - (info["area_km2"] * info["population"]) ** 0.25) <= 1, code
     assert c["GRL"]["weight"] < c["SLE"]["weight"] < c["NGA"]["weight"] < c["CHN"]["weight"]
     assert all(info["weight"] >= 1 and info["population"] > 0 for info in c.values())
-    m = json.loads(read("game", "kolibri-game.json"))["photos"]
+    m = json.loads(read("game", "edugame-hub.json"))["photos"]
     assert m["weights"] == {"country": 1, "location": 2} and m["max_share"] and m["max_photo_ratio"]
     for code, info in c.items():
         for n in info["neighbours"]:
@@ -114,9 +114,9 @@ def test_where_russia_and_indonesia_are_split():
     assert regions.photo_region("FRA", "South America", 4.93, -52.33) == "South America"
 
 
-def test_metadata_stripping_matches_kolibri_games():
+def test_metadata_stripping_matches_edugame_hub():
     try:
-        from kolibri_games import photos
+        from edugame_hub import photos
     except ImportError:
         return
     import inspect
@@ -127,6 +127,6 @@ def test_metadata_stripping_matches_kolibri_games():
 def test_the_page_loads_its_scripts_in_order():
     html = read("game", "index.html")
     scripts = re.findall(r'<script src="([^"]+)"', html)
-    assert scripts == ["__kolibri_games__/sdk.js", "map/world.js", "map.js", "viewer.js", "game.js"]
+    assert scripts == ["__edugame_hub__/sdk.js", "map/world.js", "map.js", "viewer.js", "game.js"]
     for s in scripts[1:]:
         assert os.path.exists(os.path.join(GAME, s)), s

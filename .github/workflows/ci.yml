@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 env:
-  # The Kolibri Games version the game is tested with (needs the photo-guess service, 0.2.0+).
-  KOLIBRI_GAMES: "kolibri-games @ git+https://github.com/togetherings/kolibri-games@main"
+  # The Edugame Hub version the game is tested with (needs the photo-guess service, 0.2.0+).
+  EDUGAME_HUB: "edugame-hub @ git+https://github.com/togetherings/edugame-hub@main"
 
 jobs:
   unit:
@@ -26,10 +26,10 @@ jobs:
         python: ["3.9", "3.11", "3.13"]
     steps:
       - uses: actions/checkout@v4
-      - run: pip install pytest pillow -e . "$KOLIBRI_GAMES"
+      - run: pip install pytest pillow -e . "$EDUGAME_HUB"
       - run: tools/ci_run.sh "Unit tests" python -m pytest -q
       - name: Package the game
-        run: tools/ci_run.sh "Package" kolibri-games-pack game -o dist/beacon-hunt.zip
+        run: tools/ci_run.sh "Package" edugame-hub-pack game -o dist/beacon-hunt.zip
 
   browser:
     name: Browser test (preview server)
@@ -39,7 +39,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pillow playwright -e . "$KOLIBRI_GAMES"
+      - run: pip install pillow playwright -e . "$EDUGAME_HUB"
       - run: python -m playwright install --with-deps chromium
       - run: tools/ci_run.sh "Browser test" python -m tests.e2e_browser --screenshots screenshots
       - uses: actions/upload-artifact@v4

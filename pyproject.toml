@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "beacon-hunt"
 dynamic = ["version"]
-description = "BeaconHunt's pack tool: makes photo packs from Mapillary for the BeaconHunt game in Kolibri Games."
+description = "BeaconHunt's pack tool: makes photo packs from Mapillary for the BeaconHunt game in Edugame Hub."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
@@ -15,7 +15,7 @@ authors = [{ name = "Togetherings" }]
 dependencies = []
 
 [project.optional-dependencies]
-# For the tests: the browser test runs the game in Kolibri Games' preview server.
+# For the tests: the browser test runs the game in Edugame Hub' preview server.
 test = ["pytest", "pillow", "playwright"]
 
 [project.urls]

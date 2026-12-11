@@ -16,7 +16,7 @@ Writes:
                            and continent it has land in, its neighbours, and a point
                            inside the country's largest piece (lat/lon). The
                            server uses it to score guesses (see
-                           kolibri-games/docs/PHOTO_PACKS.md), and the pack tool
+                           edugame-hub/docs/PHOTO_PACKS.md), and the pack tool
                            uses world.json to tell which country a photo is in.
 
 Each country's population (for how often it comes up in a game) is in
@@ -150,7 +150,7 @@ def convert(src):
     # How often each country comes up in a game: (area x population) to the power 1/4,
     # which counts area and population equally and then evens things out, so big,
     # populous countries come up more often than tiny or empty ones, but every country
-    # sometimes. Kolibri Games uses it as it is in country mode and squared in place
+    # sometimes. Edugame Hub uses it as it is in country mode and squared in place
     # mode (the manifest's photos.weights).
     world_map = geo.WorldMap({"projection": m["projection"], "regions": regions})
     population = load_population()
